@@ -1,0 +1,26 @@
+{
+  "device": "miro",
+  "tested_rom": "OS4.0.1.0.XOMMIXM",
+  "files": [
+    {
+      "name": "XiaomiSmartCards-26.10.09.4.f-4230-original.apk",
+      "package": "com.miui.tsmclient",
+      "version_name": "26.10.09.4.f",
+      "version_code": 4230,
+      "size": 32797044,
+      "sha256": "b54d9c4594a9b586fccbda23d88084f59e5f06e61d44946b604087991c8bb7f2",
+      "signer_certificate_sha256": "c9009d01ebf9f5d0302bc71b2fe9aa9a47a432bba17308a3111b75d7b2149025",
+      "origin": "Unmodified APK extracted from official miro OS4.0.3.0.XOMCNXM product image"
+    },
+    {
+      "name": "XiaomiWallet-6.114.0.5756.2747-original.apk",
+      "package": "com.mipay.wallet",
+      "version_name": "6.114.0.5756.2747",
+      "version_code": 20577694,
+      "size": 104463099,
+      "sha256": "4f5b8ecfb544fc6e1927c3a14692770929ece978c69f4b209a2a0307ff47ca08",
+      "signer_certificate_sha256": "c9009d01ebf9f5d0302bc71b2fe9aa9a47a432bba17308a3111b75d7b2149025",
+      "origin": "Unmodified Xiaomi-signed wallet APK, identical to the tested installation"
+    }
+  ]
+}
