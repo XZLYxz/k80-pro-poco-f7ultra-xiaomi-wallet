@@ -16,7 +16,7 @@ def start(name,attrs=[]):
  ni=si(name);a=b''.join(struct.pack('<IIIHBBI',ns,k,raw,8,0,t,v) for ns,k,raw,t,v in attrs)
  nodes.append(struct.pack('<HHIII',0x102,16,36+len(a),1,N)+struct.pack('<IIHHHHHH',N,ni,20,20,len(attrs),0,0,0)+a)
 def end(name):nodes.append(struct.pack('<HHIIIII',0x103,16,24,1,N,N,si(name)))
-start('manifest',[attr('package','local.wallet.modelprobe',android=False),attr('versionCode',3,16),attr('versionName','1.2-compat')])
+start('manifest',[attr('package','local.wallet.modelprobe',android=False),attr('versionCode',4,16),attr('versionName','1.3-compat')])
 start('uses-sdk',[attr('minSdkVersion',26,16),attr('targetSdkVersion',28,16)]);end('uses-sdk')
 start('application',[attr('label','Wallet Device Model Compatibility'),attr('hasCode',1,18),attr('allowBackup',0,18)])
 for name,value,typ in [('xposedmodule',1,18),('xposeddescription','Exact CN TSM 4230 only: correct deviceModel to miro in smart-card main process; normal official synchronization; no Android permissions',3),('xposedminversion',82,16)]:

@@ -53,6 +53,12 @@ ro.product.device) echo miro;; ro.build.version.incremental) echo "$TEST_ROM";; 
         self.assertTrue((self.mod / 'pending_boot').exists())
         self.assertFalse((self.mod / 'disable').exists())
 
+    def test_ota_rom_with_matching_apks_loads_overlay(self):
+        self.env['TEST_ROM'] = 'OS4.0.3.0.XOMMIXM'
+        self.run_script('post-fs-data.sh')
+        self.assertTrue((self.mod / 'pending_boot').exists())
+        self.assertFalse((self.mod / 'disable').exists())
+
     def test_wrong_rom_never_sets_property(self):
         self.env['TEST_ROM'] = 'unsupported'
         self.run_script('post-fs-data.sh')

@@ -25,11 +25,16 @@
  invoke-virtual {v0,v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
  move-result v1
  if-eqz v1, :done
- const-string v0, "OS4.0.1.0.XOMMIXM"
  sget-object v1, Landroid/os/Build$VERSION;->INCREMENTAL:Ljava/lang/String;
+ const-string v0, "OS4.0.1.0.XOMMIXM"
  invoke-virtual {v0,v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
- move-result v1
- if-eqz v1, :done
+ move-result v2
+ if-nez v2, :rom_ok
+ const-string v0, "OS4.0.3.0.XOMMIXM"
+ invoke-virtual {v0,v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+ move-result v2
+ if-eqz v2, :done
+ :rom_ok
  invoke-static {}, Llocal/wallet/modelprobe/Entry;->apkMatches()Z
  move-result v1
  if-nez v1, :hash_ok

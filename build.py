@@ -65,7 +65,7 @@ def main():
     sub = parser.add_subparsers(dest='command', required=True)
     cn = sub.add_parser('smart-cards', help='Wrap an exact unchanged Xiaomi CN APK in a local Magisk ZIP')
     cn.add_argument('--cn-apk', required=True, type=Path)
-    cn.add_argument('--output', type=Path, default=Path('build/K80-Wallet-CN-OS4-v1.1-local.zip'))
+    cn.add_argument('--output', type=Path, default=Path('build/K80-Wallet-CN-OS4-v1.2-local.zip'))
     compat = sub.add_parser('hook', help='Assemble independent source and sign with your own local key')
     compat.add_argument('--java', default='java')
     compat.add_argument('--smali-jar', required=True, type=Path)
@@ -73,7 +73,7 @@ def main():
     compat.add_argument('--keystore', required=True, type=Path)
     compat.add_argument('--password-file', required=True, type=Path)
     compat.add_argument('--key-alias', required=True)
-    compat.add_argument('--output', type=Path, default=Path('build/wallet-model-compat-1.2-local.apk'))
+    compat.add_argument('--output', type=Path, default=Path('build/wallet-model-compat-1.3-local.apk'))
     args = parser.parse_args()
     try:
         if args.command == 'smart-cards':

@@ -1,8 +1,8 @@
 # K80 Pro / POCO F7 Ultra Xiaomi Wallet CN
 
-为 `miro` 国际版 **OS4.0.1.0.XOMMIXM** 恢复国行小米智能卡与“门卡·钥匙”入口。项目包含 Magisk 系统无损覆盖脚本、仅作用于智能卡进程的机型兼容源码，以及本地构建工具。
+为 `miro` 国际版 **OS4.0.1.0.XOMMIXM** 与 **OS4.0.3.0.XOMMIXM** 恢复国行小米智能卡与“门卡·钥匙”入口。项目包含 Magisk 系统无损覆盖脚本、仅作用于智能卡进程的机型兼容源码，以及本地构建工具。
 
-实测设备是国行 Redmi K80 Pro 刷国际版 ROM。零售 POCO F7 Ultra 没有另行实测，不适用于小米平板、其他型号或其他 OS4 小版本。需要已解锁 Bootloader、Magisk root、已正常工作的 Vector/LSPosed 兼容框架；本项目不提供解锁或 root。
+实测设备是国行 Redmi K80 Pro 刷国际版 ROM。零售 POCO F7 Ultra 没有另行实测，不适用于小米平板、其他型号或其他 OS4 小版本。OS4.0.3.0.XOMMIXM 已验证的是同一台已完成共享 UID 迁移设备的 OTA 后恢复。需要已解锁 Bootloader、Magisk root、已正常工作的 Vector/LSPosed 兼容框架；本项目不提供解锁或 root。
 
 **已验证国行组件加载、官方 eSE 同步返回 0，以及用户确认门卡页面可用；实际添加实体门卡、刷门禁、交通卡和银行卡尚未验证。**
 
@@ -28,12 +28,12 @@
 
 | 组件 | 实测版本 |
 | --- | --- |
-| 系统 | OS4.0.1.0.XOMMIXM |
+| 系统 | OS4.0.1.0.XOMMIXM、OS4.0.3.0.XOMMIXM |
 | 原国际版智能卡 | 26.08.28.4.g / 4177 |
 | 国行原版智能卡 | 26.10.09.4.f / 4230，来自同机型官方 OS4.0.3.0.XOMCNXM |
 | 钱包 | 6.114.0.5756.2747 / 20577694 |
-| 系统覆盖模块 | k80_wallet_cn / 1.1 |
-| 单进程兼容模块 | local.wallet.modelprobe / 1.2-compat |
+| 系统覆盖模块 | k80_wallet_cn / 1.2 |
+| 单进程兼容模块 | local.wallet.modelprobe / 1.3-compat |
 
 智能卡新旧 APK 指纹锁定在脚本中；原版 APK 发布哈希及证书指纹见清单。不要删除检查来跨版本尝试。OTA 后需要重新分析，不应盲目启用。
 
@@ -54,7 +54,7 @@ python3 build.py smart-cards \
   --cn-apk /path/to/XiaomiSmartCards-26.10.09.4.f-4230-original.apk
 ```
 
-输出 `build/K80-Wallet-CN-OS4-v1.1-local.zip`。工具校验整个 APK 的 SHA-256，将原 APK 原封不动放入 ZIP，并从同一 APK 提取两个 arm64 库。不会重签、修改或重新编译厂商 APK，不连接手机、不下载文件，也不覆盖已有输出。
+输出 `build/K80-Wallet-CN-OS4-v1.2-local.zip`。工具校验整个 APK 的 SHA-256，将原 APK 原封不动放入 ZIP，并从同一 APK 提取两个 arm64 库。不会重签、修改或重新编译厂商 APK，不连接手机、不下载文件，也不覆盖已有输出。
 
 ## 构建单进程兼容补丁
 
@@ -76,9 +76,11 @@ python3 build.py hook \
   --key-alias local-module
 ```
 
-输出 `build/wallet-model-compat-1.2-local.apk`。只编译本项目独立源码，不从厂商 APK 重建代码。模块不申请 Android 权限，不含厂商签名密钥。若已有其他人签名的同包名补丁，自己新签名的 APK 不能直接覆盖，需审查卸载旧补丁后再安装；不要卸载小米智能卡来处理此问题。
+输出 `build/wallet-model-compat-1.3-local.apk`。只编译本项目独立源码，不从厂商 APK 重建代码。模块不申请 Android 权限，不含厂商签名密钥。若已有其他人签名的同包名补丁，自己新签名的 APK 不能直接覆盖，需审查卸载旧补丁后再安装；不要卸载小米智能卡来处理此问题。
 
 ## 在手机上配置
+
+已完成共享 UID 迁移的设备可使用原有迁移确认标记，在 OTA 后的国际版 APK 状态下更新模块。首次迁移脚本仍限定在已实测首次迁移的 OS4.0.1.0.XOMMIXM。
 
 1. 在手机上自行确认没有必须保留的 NFC 卡片，并完成恢复准备。将 `tools/prepare-device.sh` 传到手机，阅读脚本后以 root 运行并显式传入 `--acknowledge-shared-uid-and-no-cards`。它只备份该应用 CE/DE 与原 APK 到 root 私有目录，并创建迁移确认标记；不会备份或擦除 eSE。遇到已有备份会拒绝覆盖。
 2. 在 Magisk 从本地安装生成的系统覆盖 ZIP，正常重启并解锁。通过观察前不要反复重启。安装器会装入开机缓存清理脚本。
